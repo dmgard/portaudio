@@ -1,6 +1,7 @@
 package main
 
 import (
+	"lrkr.dev/oma/engine/audio/portaudio"
 	"time"
 )
 

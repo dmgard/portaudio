@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/gordonklaus/portaudio"
+	"lrkr.dev/oma/engine/audio/portaudio"
 	"os"
 	"text/template"
 )

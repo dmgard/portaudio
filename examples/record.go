@@ -1,9 +1,9 @@
 package main
 
 import (
-	"github.com/gordonklaus/portaudio"
 	"encoding/binary"
 	"fmt"
+	"lrkr.dev/oma/engine/audio/portaudio"
 	"os"
 	"os/signal"
 	"strings"
