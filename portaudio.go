@@ -304,7 +304,7 @@ var (
 )
 
 func hostsAndDevices() ([]*HostApiInfo, []*DeviceInfo, error) {
-	if true || !cached {
+	if !cached {
 		nhosts := C.Pa_GetHostApiCount()
 		ndevs := C.Pa_GetDeviceCount()
 		if nhosts < 0 {
