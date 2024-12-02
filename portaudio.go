@@ -12,7 +12,6 @@ The StreamParameters struct combines parameters for both the input and the outpu
 package portaudio
 
 /*
-#cgo pkg-config: portaudio-2.0
 #include <portaudio.h>
 extern PaStreamCallback* paStreamCallback;
 */
@@ -475,8 +474,28 @@ func IsFormatSupported(p StreamParameters, args ...interface{}) error {
 	return newError(C.Pa_IsFormatSupported(s.inParams, s.outParams, C.double(p.SampleRate)))
 }
 
-// Int24 ...
+// Int24 holds the bytes of a 24-bit signed integer in native byte order.
 type Int24 [3]byte
+
+// PutInt32 puts the three most significant bytes of i32 into i24.
+func (i24 *Int24) PutInt32(i32 int32) {
+	if littleEndian {
+		i24[0] = byte(i32 >> 8)
+		i24[1] = byte(i32 >> 16)
+		i24[2] = byte(i32 >> 24)
+	} else {
+		i24[2] = byte(i32 >> 8)
+		i24[1] = byte(i32 >> 16)
+		i24[0] = byte(i32 >> 24)
+	}
+}
+
+var littleEndian bool
+
+func init() {
+	x := 1
+	littleEndian = *(*byte)(unsafe.Pointer(&x)) == 1
+}
 
 // Stream provides access to audio hardware represented
 // by one or more PaDevices. Depending on the underlying
@@ -874,10 +893,9 @@ func updateBuffer(buf *reflect.SliceHeader, p uintptr, params *C.PaStreamParamet
 }
 
 func setChannels(s *reflect.SliceHeader, p uintptr, frames int) {
-	sp := s.Data
 	for i := 0; i < s.Len; i++ {
-		setSlice((*reflect.SliceHeader)(unsafe.Pointer(sp)), *(*uintptr)(unsafe.Pointer(p)), frames)
-		sp += unsafe.Sizeof(reflect.SliceHeader{})
+		buf := unsafe.Pointer(uintptr(unsafe.Pointer(s.Data)) + unsafe.Sizeof(reflect.SliceHeader{})*uintptr(i))
+		setSlice((*reflect.SliceHeader)(buf), *(*uintptr)(unsafe.Pointer(p)), frames)
 		p += unsafe.Sizeof(uintptr(0))
 	}
 }
