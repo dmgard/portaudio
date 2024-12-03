@@ -16,6 +16,7 @@ The Steinberg ASIO license prohibits redistribution of their ASIO SDK source fil
 - Build with the -ASIO build tag
 
 # TODO
+- Can probably just generate c/cpp files that import desired files, at least in some cases
 - Could pull down portaudio source and asio sdk via go generate
   - ~~Keep in temp directory, remove after?~~
     - os/win at least needs to be included via CFLAGS _and_ copied to the root, perhaps for ASIO alone.
