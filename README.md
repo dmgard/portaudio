@@ -2,7 +2,7 @@
 
 Portaudio from http://files.portaudio.com/download.html (MIT-compatible licensed)
 
-Go bindings from https://lrkr.dev/portaudio (MIT licensed)
+Go bindings from https://github.com/gordonklaus/portaudio (MIT licensed)
 
 [Inspired by](https://github.com/KarpelesLab/static-portaudio/portaudio)
 
