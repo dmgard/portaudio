@@ -2,11 +2,11 @@
 
 Portaudio from http://files.portaudio.com/download.html (MIT-compatible licensed)
 
-Go bindings from https://github.com/gordonklaus/portaudio (MIT licensed)
+Go bindings from https://lrkr.dev/portaudio (MIT licensed)
 
 [Inspired by](https://github.com/KarpelesLab/static-portaudio/portaudio)
 
-To get CGO to statically compile some of the CPP files needed for some platform-API combinations and to work around limitations of CGO-as-a-build-system, a workaround is used: dump all source C/CPP files into the root directory and use conditonal preprocessor directives to select OS/headers instead of includes.
+To get CGO to statically compile some of the CPP files needed for some platform-API combinations and to mitigate limitations of CGO-as-a-build-system, a workaround is used: dump all source C/CPP files into the root directory and use conditonal preprocessor directives to select OS/headers instead of includes.
 Run `go generate` in this directory to copy and pragma-guard the required files.
 
 # ASIO
